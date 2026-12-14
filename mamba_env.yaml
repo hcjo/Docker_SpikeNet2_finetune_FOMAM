@@ -1,0 +1,50 @@
+name: nexus_spikenet2
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+
+  # Scientific computing — use conda for reliable binary builds
+  - numpy=1.24.4
+  - pandas=2.0.3
+  - scipy=1.14.1
+  - scikit-learn=1.3.2
+  - matplotlib=3.7
+  - seaborn
+  - tqdm=4.66.4
+
+  # Jupyter (for local notebook use)
+  - ipykernel
+
+  - pip:
+    # Anchor numpy so pip does not upgrade over conda's 1.24.4
+    - "numpy==1.24.4"
+
+    # PyTorch 2.2.2 — installed via pip so MPS works on Apple Silicon
+    # (CUDA builds are skipped; the Docker image handles CUDA separately)
+    - torch==2.2.2
+    - torchvision==0.17.2
+    - torchaudio==2.2.2
+
+    # Lightning — 2.4.0 subsumes pytorch_lightning 2.x
+    - lightning==2.4.0
+    - tensorboard
+
+    # EEG / signal
+    - mne
+    - mat73==0.63
+
+    # Experiment tracking
+    - wandb==0.16.5
+
+    # Google Cloud
+    - google-cloud-storage
+    - google-cloud-bigquery
+    - google-cloud-bigquery-storage
+    - google-cloud-pubsub
+    - google-cloud-monitoring
+    - grpcio-tools
+    - gcsfs
+    - s3fs

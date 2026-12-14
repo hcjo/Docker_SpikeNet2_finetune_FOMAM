@@ -1,0 +1,12 @@
+steps:
+# Build Docker image
+- name: 'gcr.io/cloud-builders/docker'
+  script: | # Line to run on the command line in the VM
+    docker build -t us-central1-docker.pkg.dev/aif-usr-p-dsec-nex-867b/shared-aif-artifact-registry-docker-867b/spikenet2-fomaml:latest .
+
+images: # actual name of the image including the full artifact repository path (<repository_path>/<image_name:tag>)
+- 'us-central1-docker.pkg.dev/aif-usr-p-dsec-nex-867b/shared-aif-artifact-registry-docker-867b/spikenet2-fomaml:latest'
+timeout: 7200s
+serviceAccount: 'projects/aif-usr-p-dsec-nex-867b/serviceAccounts/gsa6-va-prj-aif-p-m356280-867b@aif-usr-p-dsec-nex-867b.iam.gserviceaccount.com'
+options:
+  logging: CLOUD_LOGGING_ONLY

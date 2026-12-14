@@ -1,0 +1,51 @@
+{
+    "workerPoolSpecs": [
+      {
+        "machineSpec": {
+          "machineType": "n1-highmem-16",
+          "acceleratorType": "NVIDIA_TESLA_T4",
+          "acceleratorCount": 4
+        },
+        "replicaCount": "1",
+        "diskSpec": {
+          "bootDiskType": "pd-ssd",
+          "bootDiskSizeGb": 200
+        },
+        "containerSpec": {
+          "imageUri": "us-central1-docker.pkg.dev/aif-usr-p-dsec-nex-867b/shared-aif-artifact-registry-docker-867b/spikenet2-fomaml:latest",
+          "args": [
+            "--data-dir-aeeg=gs://nex_quarantine/m356280/SpikeNet2/aeeg/Data/",
+            "--data-archive-aeeg=gs://nex_quarantine/m356280/SpikeNet2/aeeg/Data.tar.gz",
+            "--csv-aeeg-full=gs://nex_quarantine/m356280/SpikeNet2/aeeg/Data/ambulatoryEEG_annotations_10162026_SpikeNet2_1sWin_lblSummary.csv",
+            "--split-csv-aeeg=gs://nex_quarantine/m356280/SpikeNet2/aeeg/ambulatoryEEG_tiered_split_10282026.csv",
+            "--pretrained-ckpt=gs://nex_quarantine/m356280/SpikeNet2/model_reproduce/tier2_model_10292026.ckpt",
+            "--save-dir=gs://nex_quarantine/m356280/SpikeNet2/fomaml_results/",
+
+            "--lbl-spike=sharp_wave,periodic_discharge,spike,spike_n_wave",
+            "--lbl-baseline=background,artifact,benign_variant",
+
+            "--unfreeze-strategies=anil,last1,last2",
+            "--target-tier=3",
+
+            "--meta-epochs=150",
+            "--patients-per-step=32",
+            "--n-inner-steps=5",
+            "--inner-lr=1e-2",
+            "--outer-lr=5e-4",
+            "--inner-batch-size=16",
+            "--focal-loss",
+            "--focal-loss-alpha=0.15",
+            "--backbone-lr-factor=0.05",
+            "--weight-decay=1e-3",
+            "--cosine-schedule",
+            "--meta-val-fraction=0.15",
+            "--meta-val-patience=30",
+            "--random-seed=42",
+            "--num-workers=4",
+            "--cache-workers=128"
+          ]
+        }
+      }
+    ],
+    "serviceAccount": "gsa6-va-prj-aif-p-m356280-867b@aif-usr-p-dsec-nex-867b.iam.gserviceaccount.com"
+  }

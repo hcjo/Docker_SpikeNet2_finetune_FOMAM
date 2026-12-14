@@ -1,0 +1,41 @@
+{
+    "workerPoolSpecs": [
+      {
+        "machineSpec": {
+          "machineType": "n1-highmem-8",
+          "acceleratorType": "NVIDIA_TESLA_T4",
+          "acceleratorCount": 1
+        },
+        "replicaCount": "1",
+        "diskSpec": {
+          "bootDiskType": "pd-ssd",
+          "bootDiskSizeGb": 200
+        },
+        "containerSpec": {
+          "imageUri": "us-central1-docker.pkg.dev/aif-usr-p-dsec-nex-867b/shared-aif-artifact-registry-docker-867b/spikenet2-fomaml:latest",
+          "command": ["python", "test_eval_nexus.py"],
+          "args": [
+            "--fomaml-save-dir=gs://nex_quarantine/m356280/SpikeNet2/fomaml_results/20261106_181625",
+            "--save-dir=gs://nex_quarantine/m356280/SpikeNet2/fomaml_results/20261106_181625_full_DysGrade1",
+            "--data-dir-aeeg=gs://nex_quarantine/m356280/SpikeNet2/aeeg/Data_fullRecording_DysGrade1/",
+            "--data-archive-aeeg=gs://nex_quarantine/m356280/SpikeNet2/aeeg/Data_fullRecording_DysGrade1.tar.gz",
+            "--data-dir-aeeg-std=gs://nex_quarantine/m356280/SpikeNet2/aeeg/Data/",
+            "--csv-aeeg-full=gs://nex_quarantine/m356280/SpikeNet2/aeeg/Data_fullRecording_DysGrade1/ambulatoryEEG_tier3_test_10282026_fullRecording(DysGrade1)_SpikeNet2_1sWin_lblSummary.csv",
+            "--csv-aeeg-std=gs://nex_quarantine/m356280/SpikeNet2/aeeg/Data/ambulatoryEEG_annotations_10162026_SpikeNet2_1sWin_lblSummary.csv",
+            "--split-csv-aeeg=gs://nex_quarantine/m356280/SpikeNet2/aeeg/ambulatoryEEG_tiered_split_10282026.csv",
+
+            "--lbl-spike=sharp_wave,periodic_discharge,spike,spike_n_wave",
+            "--lbl-baseline=background,artifact,benign_variant",
+
+            "--target-tier=3",
+            "--inner-lr=1e-2",
+            "--n-inner-steps=5",
+            "--inner-batch-size=16",
+            "--num-workers=8",
+            "--cache-workers=128"
+          ]
+        }
+      }
+    ],
+    "serviceAccount": "gsa6-va-prj-aif-p-m356280-867b@aif-usr-p-dsec-nex-867b.iam.gserviceaccount.com"
+  }
